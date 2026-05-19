@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Hive 🐝</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">Book<span>🐝</span>Hive</div>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search books by title or vibe...">
+  </div>
+  <div class="nav-right">
+    <button class="dark-btn" onclick="toggleDark()">🌙 Dark</button>
+    <div class="tbr-count" onclick="scrollToTBR()">📌 TBR: <span id="tbrCount">0</span></div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <h1>Your cozy corner<br>for every story. 📚</h1>
+    <p>Discover books by mood, genre, and vibe.</p>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterMood('all',this)">All</button>
+      <button class="filter-btn" onclick="filterMood('feel-good',this)">☀️ Feel Good</button>
+      <button class="filter-btn" onclick="filterMood('emotional',this)">🌧️ Emotional</button>
+      <button class="filter-btn" onclick="filterMood('motivational',this)">🔥 Motivational</button>
+    </div>
+  </div>
+  <div class="botd" id="botd" onclick="openBOTD()"></div>
+</div>
+
+<div class="sidebar-row">
+  <div class="profile-card">
+    <div class="profile-avatar">🦋</div>
+    <h3>@bookish_soul</h3>
+    <p>Lover of slow burns & magic systems</p>
+    <div class="interests">
+      <span class="interest">Romance</span>
+      <span class="interest">Fantasy</span>
+      <span class="interest">Mystery</span>
+    </div>
+  </div>
+  <div class="tbr-panel" id="tbrPanel">
+    <h3>📌 My TBR List</h3>
+    <div class="tbr-list" id="tbrList"><p class="tbr-empty">No books added yet! Start exploring ✨</p></div>
+  </div>
+</div>
+
+<div class="sections" id="sectionsContainer"></div>
+
+<div class="no-results" id="noResults">😔 No books found. Try a different search or mood!</div>
+
+<div class="quotes-section">
+  <h2>💬 Saved Quotes</h2>
+  <div class="quotes-list" id="quotesList"><p class="quotes-empty">Open a book popup and save a quote!</p></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <div class="modal-top">
+      <img id="mImg" src="" alt="">
+      <div class="modal-info">
+        <h2 id="mTitle"></h2>
+        <div class="modal-stars" id="mStars"></div>
+        <p class="desc" id="mDesc"></p>
+        <div class="modal-chips" id="mChips"></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-add-btn" id="mAddBtn" onclick="modalAddTBR()">Add to TBR</button>
+      <button class="modal-save-btn" onclick="saveQuote()">💬 Save Quote</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
